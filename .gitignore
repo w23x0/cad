@@ -4,15 +4,15 @@
 __pycache__/
 *.py[cod]
 *.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
 
 # Generated model output
 out/
-bench/*/out/
 
 # OS / editors
 .DS_Store
 .idea/
 .vscode/
-
-# fuzz case directories (regenerable from seed; report.json/FINDINGS.md stay)
-fuzz/cases/
