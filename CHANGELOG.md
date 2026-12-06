@@ -1,32 +1,33 @@
 # Changelog
 
-## 2026-10-27
+## 0.2.0 — 2026-12-06
 
-- bench: 22 golden parts (44 dual-kernel implementations), all passing with
-  volume/bbox/centroid(/interference) contracts, max relative error < 1e-6.
-- verify: centroid + interference metrics added to the contract; white-background
-  technical-drawing PNGs.
-- fuzz: operator pool upgraded (revolve, split; Cone-degenerate cases removed),
-  auto-tagging of divergences (F-1/F-5/NEW); ~1300 cases run across seeds,
-  findings FZ-8/9/10.
-- FINDINGS: F-1..F-9 + FZ-8/9/10 kernel divergences documented with minimal
-  repros and Monte-Carlo arbitration; upstream issue drafts prepared.
-- mcp: end-to-end stdio test (37 assertions); CI workflow for the future public repo.
+Pivot from the dual-kernel benchmark to a single-kernel engineering tool layer
+(see `AGENTS.md`, `HANDOVER.md`). The previous state is archived at tag
+`archive/dual-kernel-2026-10`.
 
-## 2026-10-26
+Removed
 
-- Initial public-repo-ready state: two-kernel verify harness, MCP server,
-  3 seed bench parts (plate, L bracket, flange).
+- `fuzz/` (boolean fuzzer, report, findings), all 31 `bench/` parts,
+  `FINDINGS.md`, `docs/upstream-issues/`.
+- The smlibpy kernel, cross-kernel comparison, and the hard-coded
+  `~/CAD/smlibpy` interpreter paths in `verify/` and `mcp/`.
 
-## 2026-10-27 (wave C)
+Added
 
-- bench: parts 23-31 via parallel agents (chamfer rim, wedge block,
-  fusion mix, eccentric void, elliptical tube, hex nut blank, silo,
-  rounded tube, float ring) — 31 parts, 62 implementations, all passing.
-- FINDINGS: FZ-11 (OCCT solid-level ellipse boolean imprecise);
-  FZ-8 boundary refined (needs >=3-body fuse chain); kernel semantic
-  notes on Wedge orientation, RegularPolygon phases, Slot equivalence.
-- fuzz: long scan partially completed (seeds 31-32 before quota kill);
-  new unminimized report: smlibpy ZeroDivisionError (seed32 c12).
-  Canonical report restored (seed 20261027).
-- Deferred by quota kill: smlibpy 0.5.0 full trial, verify --baseline.
+- Installable package `cad-tool` (`pyproject.toml`, `src/cad_tool/`) with the
+  `cad-tool` CLI and the `cad-mcp` MCP server.
+- `cad-tool check`: topology gates (valid B-rep, solids present, no sheets /
+  open shells / zero-volume solids), pairwise interference, STL watertightness
+  and degenerate triangles, plus `spec.json` (`expected_solids`, `bbox_mm`,
+  `min_wall_mm`, `allow_interference_mm3`) and a `check(shape)` script hook.
+- `cad-tool log`: append-only `engineering-log.jsonl` (decision / order /
+  observation) with reference, enum and artifact-hash verification.
+- `tests/` with build123d fixtures; CLI and MCP end-to-end tests.
+
+Changed
+
+- `measure`, `export`, `snapshot` kept for build123d only; the MCP session is a
+  single persistent build123d worker (`run_script`, `measure`, `check_spec`,
+  `snapshot`, `export`, `reset`).
+- CI: one Python 3.13 environment, `ruff check` and `pytest`.

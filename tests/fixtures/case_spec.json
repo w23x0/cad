@@ -1,0 +1,6 @@
+{
+  "description": "case_with_holes.py for JLC FDM",
+  "expected_solids": 1,
+  "bbox_mm": {"target": [40, 30, 12], "tol": 0.05, "max": [250, 250, 250]},
+  "min_wall_mm": {"value": 1.2, "severity": "fail", "samples": 3000}
+}
